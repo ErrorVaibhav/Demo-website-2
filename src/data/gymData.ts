@@ -1,3 +1,13 @@
+import heroGymFloor from '../assets/images/hero_gym_floor_1798266379075.jpg';
+import rackFloorImg from '../assets/images/gallery_rack_floor_1798266379290.jpg';
+import dumbbellWallImg from '../assets/images/gallery_dumbbell_wall_1798266379794.jpg';
+import cardioTurfImg from '../assets/images/gallery_cardio_turf_1798266382459.jpg';
+import demoBarbellGrip from '../assets/images/demo_barbell_grip.jpg';
+import demoDeadliftChalk from '../assets/images/demo_deadlift_chalk.jpg';
+import demoCardioAirrunner from '../assets/images/demo_cardio_airrunner.jpg';
+import demoStrengthRdl from '../assets/images/demo_strength_rdl.jpg';
+import demoBarbellFloor from '../assets/images/demo_barbell_floor.jpg';
+
 export type EquipmentZone = 'strength' | 'cardio' | 'functional';
 export type EquipmentFilter = 'all' | EquipmentZone;
 export type BranchId = 'bajaj' | 'pratap';
@@ -81,7 +91,7 @@ export interface SavedPass {
 }
 
 export const HERO_IMAGE = {
-  src: '/src/assets/images/hero_gym_floor_1798266379075.jpg',
+  src: heroGymFloor,
   alt: 'Main strength floor with Olympic power racks, matte black plates, and warm architectural lighting',
   caption: 'Main Training Floor · Nagpur',
   spec: '6,500 SQ FT · AC FLOOR',
@@ -133,7 +143,7 @@ export const PROGRAM_CARDS: ProgramCard[] = [
     subtitle: 'Racks, calibrated plates & hypertrophy machines',
     description:
       'Six 3×3 steel power racks paired with 14 converging plate-loaded stations built for serious progressive overload.',
-    image: '/src/assets/images/demo_barbell_grip.jpg',
+    image: demoBarbellGrip,
     alt: 'Lifter gripping a heavy loaded Olympic barbell on dark rubber flooring',
     filterTarget: 'strength',
     highlights: ['6 Power Racks', '14 Plate-Loaded', '2.5–60 kg Dumbbells'],
@@ -145,7 +155,7 @@ export const PROGRAM_CARDS: ProgramCard[] = [
     subtitle: 'Oak-center platforms with chalk & stiff bars',
     description:
       'Four shock-absorbing competition platforms loaded with matte bumper plates, deadlift jacks, and fresh chalk daily.',
-    image: '/src/assets/images/demo_deadlift_chalk.jpg',
+    image: demoDeadliftChalk,
     alt: 'Heavy deadlift setup with chalk footprints on black rubber gym flooring',
     filterTarget: 'strength',
     highlights: ['4 Deadlift Bays', '20 kg Power Bars', 'Chalk Included'],
@@ -157,7 +167,7 @@ export const PROGRAM_CARDS: ProgramCard[] = [
     subtitle: '25m sprint lane, prowler sleds & air bikes',
     description:
       'High-output finishers across dual sprint turf lanes, weighted sleds, battle ropes, air rowers, and 4.0 HP AC treadmills.',
-    image: '/src/assets/images/demo_cardio_airrunner.jpg',
+    image: demoCardioAirrunner,
     alt: 'Athlete sprinting on an Assault AirRunner next to commercial treadmills',
     filterTarget: 'functional',
     highlights: ['25m Sled Turf', '10 AC Treadmills', '6 Rowers & Bikes'],
@@ -171,7 +181,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Heavy Free Weights',
     subtitle: 'Red & black strength floor built to lift',
     zoneLabel: 'Strength Zone',
-    src: '/src/assets/images/demo_strength_rdl.jpg',
+    src: demoStrengthRdl,
     alt: 'Athlete performing heavy dumbbell Romanian deadlifts in a dark red and black gym',
     objectPosition: 'object-top',
     specs: [
@@ -186,7 +196,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Deadlift & PR Zone',
     subtitle: '4 oak-center platforms with chalk',
     zoneLabel: 'Powerlifting Bay',
-    src: '/src/assets/images/demo_barbell_floor.jpg',
+    src: demoBarbellFloor,
     alt: 'Athlete setting up for a heavy barbell deadlift on black rubber tiles',
     specs: [
       '4 shock-absorbing 30mm rubber + solid oak inlay platforms',
@@ -200,7 +210,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Dumbbell Wall',
     subtitle: '2.5 kg to 60 kg double-pair sets',
     zoneLabel: 'Free Weights',
-    src: '/src/assets/images/gallery_dumbbell_wall_1798266379794.jpg',
+    src: dumbbellWallImg,
     alt: 'Long rack of knurled steel and matte black urethane dumbbells up to 60 kg pairs',
     specs: [
       'Full commercial run from 2.5 kg up to 60 kg pairs',
@@ -214,7 +224,7 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Cardio & Sled Turf',
     subtitle: '25m sprint lane & AC treadmills',
     zoneLabel: 'Conditioning',
-    src: '/src/assets/images/demo_cardio_airrunner.jpg',
+    src: demoCardioAirrunner,
     alt: 'Athlete sprinting on an Assault AirRunner next to commercial treadmills by large windows',
     specs: [
       '25-meter dual sprint turf lanes marked every 5 meters',
@@ -351,7 +361,7 @@ export const GYM_BRANCHES: Record<BranchId, GymBranch> = {
     mapsUrl: 'https://maps.google.com/?q=Bajaj+Nagar+Nagpur+Maharashtra',
     floorSize: '6,500 sq ft · AC Flagship',
     parkingNote: 'Dedicated basement two-wheeler & car parking',
-    image: '/src/assets/images/gallery_rack_floor_1798266379290.jpg',
+    image: rackFloorImg,
     imageAlt: 'Ironhouse Bajaj Nagar flagship strength floor with Olympic power racks',
     highlights: ['6 Olympic Racks', '4 Deadlift Bays', 'Basement Parking'],
     pinPositionClass: 'top-[32%] left-[18%] sm:left-[26%]',
@@ -373,7 +383,7 @@ export const GYM_BRANCHES: Record<BranchId, GymBranch> = {
     mapsUrl: 'https://maps.google.com/?q=Pratap+Nagar+Nagpur+Maharashtra',
     floorSize: '5,200 sq ft · Full Turf Floor',
     parkingNote: 'Open front parking along Ring Road service lane',
-    image: '/src/assets/images/gallery_cardio_turf_1798266382459.jpg',
+    image: cardioTurfImg,
     imageAlt: 'Ironhouse Pratap Nagar floor featuring 25-meter sled turf and cardio zone',
     highlights: ['25m Sled Turf', '10 AC Treadmills', 'Ring Road Access'],
     pinPositionClass: 'bottom-[20%] right-[10%] sm:right-[16%]',

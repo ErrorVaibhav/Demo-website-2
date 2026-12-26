@@ -2,6 +2,8 @@ import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { ABOUT_PILLARS } from '../data/gymData';
+import rackFloorImg from '../assets/images/gallery_rack_floor_1798266379290.jpg';
+import demoDeadliftChalk from '../assets/images/demo_deadlift_chalk.jpg';
 import { GymImage } from './GymImage';
 import { Reveal } from './ScrollPrimitives';
 
@@ -30,7 +32,7 @@ export function AboutSplit() {
             className="rounded-2xl overflow-hidden border border-white/[0.09] bg-[#16161A] shadow-2xl w-[88%] will-change-transform"
           >
             <GymImage
-              src="/src/assets/images/gallery_rack_floor_1798266379290.jpg"
+              src={rackFloorImg}
               alt="Row of matte black Olympic power racks and adjustable benches inside Ironhouse Nagpur"
               fallbackLabel="Main Rack Floor"
               className="w-full aspect-[4/3] object-cover"
@@ -42,7 +44,7 @@ export function AboutSplit() {
             className="absolute right-0 bottom-0 w-[56%] sm:w-[52%] rounded-2xl overflow-hidden border-2 border-[#0A0A0B] bg-[#16161A] shadow-2xl will-change-transform"
           >
             <GymImage
-              src="/src/assets/images/demo_deadlift_chalk.jpg"
+              src={demoDeadliftChalk}
               alt="Heavy barbell deadlift setup with chalk footprints on black rubber gym flooring"
               fallbackLabel="Deadlift Zone"
               className="w-full aspect-[4/3] object-cover"
