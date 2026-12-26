@@ -1,0 +1,6 @@
+{
+  "name": "Ironhouse Nagpur",
+  "description": "Strength training gym in Bajaj Nagar and Pratap Nagar, Nagpur — pro racks, 60 kg dumbbells, sled turf, daily timings, and ₹500/month walk-in pass.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

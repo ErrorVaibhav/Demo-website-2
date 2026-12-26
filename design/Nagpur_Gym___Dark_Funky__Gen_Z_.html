@@ -1,0 +1,722 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nagpur Gym — Dark Funky Desktop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="bbe7d06bb40df562===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#AE3200',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FF5A1F',
+        'light-on-primary-container': '#541400',
+        'light-secondary': '#7C5800',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FEB700',
+        'light-on-secondary-container': '#6B4B00',
+        'light-tertiary': '#006494',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-background': '#FAF8FE',
+        'light-on-background': '#1A1B20',
+        'light-surface': '#FAF8FE',
+        'light-surface-dim': '#DBD9DF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F9',
+        'light-surface-container': '#EFEDF3',
+        'light-surface-container-high': '#E9E7ED',
+        'light-surface-container-highest': '#E3E2E7',
+        'light-on-surface': '#1A1B20',
+        'light-surface-variant': '#FFDBD0',
+        'light-on-surface-variant': '#5B4038',
+        'light-outline': '#8F7067',
+        'light-outline-variant': '#E4BEB3',
+        'light-inverse-surface': '#2F3035',
+        'light-inverse-on-surface': '#F2F0F6',
+        'light-inverse-primary': '#FFB59E',
+        'dark-primary': '#FF5A1F',
+        'dark-on-primary': '#121317',
+        'dark-primary-container': '#FF5A1F',
+        'dark-on-primary-container': '#121317',
+        'dark-secondary': '#FEB700',
+        'dark-on-secondary': '#121317',
+        'dark-secondary-container': '#FEB700',
+        'dark-on-secondary-container': '#121317',
+        'dark-tertiary': '#8ECDFF',
+        'dark-on-tertiary': '#00344F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-background': '#121317',
+        'dark-on-background': '#E3E2E7',
+        'dark-surface': '#121317',
+        'dark-surface-dim': '#121317',
+        'dark-surface-container-lowest': '#0D0E12',
+        'dark-surface-container-low': '#1A1B20',
+        'dark-surface-container': '#1F1F24',
+        'dark-surface-container-high': '#292A2E',
+        'dark-surface-container-highest': '#343439',
+        'dark-on-surface': '#E3E2E7',
+        'dark-surface-variant': '#292A2E',
+        'dark-on-surface-variant': '#C7C6CB',
+        'dark-outline': '#919095',
+        'dark-outline-variant': '#343439',
+        'dark-inverse-surface': '#E3E2E7',
+        'dark-inverse-on-surface': '#2F3035',
+        'dark-inverse-primary': '#AE3200',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'section-lg': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Syne"', 'sans-serif'],
+        'headline': ['"Syne"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Space Grotesk"', 'sans-serif'],
+        'label': ['"Space Grotesk"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '64px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased min-h-screen flex flex-col">
+
+  <!-- Desktop Top Nav -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-b border-light-outline-variant dark:border-dark-outline-variant">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-section py-gutter-md flex items-center justify-between gap-gutter-lg">
+      <a href="#top" class="flex items-center gap-gutter-sm min-w-0">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+        </span>
+        <div class="flex flex-col min-w-0">
+          <span class="font-headline text-title-md tracking-tight text-light-on-surface dark:text-dark-on-surface leading-none" data-design-text-token="title-md">[YOUR GYM NAME]</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">NAGPUR · MH</span>
+        </div>
+      </a>
+
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="#photos" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Photos</span>
+        </a>
+        <a href="#equipment" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Equipment</span>
+        </a>
+        <a href="#locations" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Google Maps &amp; Timings</span>
+        </a>
+        <a href="#membership" class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-lg">Membership</span>
+        </a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <span class="hidden lg:inline-flex font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">OPEN 05:00 AM – 11:00 PM</span>
+        <a href="#locations" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-105 shrink-0">
+          <span data-design-text-token="label-lg">Visit Nagpur</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="flex-1">
+
+    <!-- Widescreen Desktop Hero -->
+    <section class="max-w-[1440px] mx-auto px-gutter-lg lg:px-section py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-5 flex flex-col gap-gutter-lg items-start">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm">
+            <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" aria-hidden="true" class="inline-block w-2 h-2 rounded-full bg-light-on-secondary-container dark:bg-dark-on-secondary-container"></span>
+            <span data-design-text-token="mono-sm">NAGPUR · OPEN 7 DAYS</span>
+          </span>
+
+          <h1 class="font-headline text-display-xl-mobile md:text-display-xl text-light-on-surface dark:text-dark-on-surface uppercase text-balance" data-design-text-token="display-xl">
+            NO EGO. JUST HEAVY IRON.
+          </h1>
+
+          <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+            Built for Nagpur&#39;s early-morning grinders and late-night lifters. Pro racks, 60 kg dumbbells, sled turf, and zero pushy sales—scroll down for the price reveal.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#equipment" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-105">
+              <span data-design-text-token="label-lg">Explore Equipment</span>
+            </a>
+
+            <a href="#locations" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+              <span data-design-text-token="label-lg">Nagpur Map</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7">
+          <figure class="rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9nf_fqadp_Id9TucIkpWC3lZ4OALNoUobeP9eKW5AkRmA3Qqnaxabdl5nQ7m8e_oRtlbdAj2kKNnRNJw2ebCMBeMiQBDfjls5YyKnXdC7j96sIavbky4K3mtIHNVYuC4WXqwc7w__nObvIbhtfjFOHMJuHbmFHZsNLXZG9yb-cUpAHHS_QhP8x-fFZ2k3t_fZl-wzo5TnBawl_QJMLpytMoZsaNWV5DzFzkFYIXk0KbW1vdNbqtLm5A" alt="Main strength floor with Olympic power racks and rubber flooring" class="w-full h-80 lg:h-[460px] object-cover" data-stitch-original-src="a8e25841dab7354a===../../images/hero_gym_floor.jpg">
+            <figcaption class="px-gutter-lg py-gutter-md bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Main Training Floor · Nagpur</span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">6,500 SQ FT · AC FLOOR</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stat Bar -->
+    <section class="border-y border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest py-gutter-md">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-section grid grid-cols-2 md:grid-cols-4 gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-mono-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-lg">40+</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">PRO STATIONS</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-mono-lg text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="mono-lg">18h</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">DAILY ACCESS</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-mono-lg text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-lg">60kg</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">TOP DUMBBELLS</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-mono text-mono-lg text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="mono-lg">0</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">LOCK-IN CONTRACTS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Widescreen 4-Column Photo Gallery -->
+    <section id="photos" class="max-w-[1440px] mx-auto px-gutter-lg lg:px-section py-section flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase" data-design-text-token="headline-lg">
+            INSIDE THE GYM
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Swap in your own gym photos anytime—clean racks, loud playlists, AC floor.
+          </p>
+        </div>
+        <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">PHOTO GALLERY // 01–04</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <figure class="rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9nf_fqadp_Id9TucIkpWC3lZ4OALNoUobeP9eKW5AkRmA3Qqnaxabdl5nQ7m8e_oRtlbdAj2kKNnRNJw2ebCMBeMiQBDfjls5YyKnXdC7j96sIavbky4K3mtIHNVYuC4WXqwc7w__nObvIbhtfjFOHMJuHbmFHZsNLXZG9yb-cUpAHHS_QhP8x-fFZ2k3t_fZl-wzo5TnBawl_QJMLpytMoZsaNWV5DzFzkFYIXk0KbW1vdNbqtLm5A" alt="Main powerlifting and squat rack floor" class="w-full h-56 object-cover" data-stitch-original-src="a8e25841dab7354a===../../images/hero_gym_floor.jpg">
+          <figcaption class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs flex-1">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Main Rack Floor</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">6 Olympic power racks &amp; benches</span>
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU5QJuwFcDB7irWNnowA5jk3TK573nnLiEHQSVLiMzKgWTV2rUum3saKg8attlZ61onWWeGULV4eooco_Ew8JndFUstONbheamJubox0OmojCrneb8-Q85o8xKJPSEvsoTzeSzj89D8fRd5tMlgyrILDUdY9TfPnKCi5GShydptCEhNmdqIe4bLRjMItttXsQlSV3ydy5lfOPXHvQhnAYruIZf-m3FLKydTxgVw7r1vVlu8uuSUqEuKtUQ1A" alt="Oak and rubber competition deadlift platform" class="w-full h-56 object-cover" data-stitch-original-src="4d44c9c9fa077974===../../images/deadlift_platform.jpg">
+          <figcaption class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs flex-1">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Deadlift &amp; PR Zone</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">4 oak-center platforms with chalk</span>
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrC9h4cRdkGVv5CpXj_B_gaIHo3rE_COxgW_KN4wIh1e9qszqDSnmX64m31IT0Kj7IrB_OIjOCiaMpCTMD-NLeI-Q66IE68GHSR4le2n1pHIya6Fd_9kKVNFfE-DBoP0aEYcieozoD4NeSs8fgdIpAddzorVqwbu-uRItGi8Pv2WQqxzKOxond5aWKFkg2L5EsvbjVN-1UIdA0i-qmGObEMP-qHfNA4psx1YB9F1ko5nHpm-I79ajVZD" alt="Heavy steel dumbbells from 2.5 kg to 60 kg" class="w-full h-56 object-cover" data-stitch-original-src="5ced0d31b443abcb===../../images/dumbbells_rack.jpg">
+          <figcaption class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs flex-1">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Dumbbell Wall</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">2.5 kg to 60 kg double-pair sets</span>
+          </figcaption>
+        </figure>
+
+        <figure class="rounded-xl overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBJe7SI9GJTZVXWWyj1_fd1IZlHj29WTFYSalH4HmwuoB6LuiR7ERZ8yvxNPt8AxR2hyNAYPfP6XuXE3crDXaj-irxAHFJ54joF_a2j0F49MAdBOUpANRYfIDG9FlwT7QfYl8ExY_G1eYKwx77lrJd-WmfO7aFlwityo91n9Lj8PMiRmTRiznr3Apyttgfpoa5m8Gd6DADrpmE5Hq8XPTKdOlqluyAoQjpH_GTFmfCK_xjerfGsImYaIxGu" alt="Cardio zone with treadmills, rowers, and sled turf" class="w-full h-56 object-cover" data-stitch-original-src="0cc8cc4ca1dbced4===../../images/cardio_turf_zone.jpg">
+          <figcaption class="p-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs flex-1">
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Cardio &amp; Sled Turf</span>
+            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">25m sprint lane &amp; AC treadmills</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Equipment Floor (4-col desktop grid) -->
+    <section id="equipment" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-y border-light-outline-variant dark:border-dark-outline-variant py-section">
+      <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-section flex flex-col gap-gutter-lg">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase" data-design-text-token="headline-lg">
+              GYM EQUIPMENT LINEUP
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+              Switch zones to inspect every rack, machine, and conditioning station.
+            </p>
+          </div>
+
+          <div role="tablist" aria-label="Equipment zones" class="inline-flex flex-wrap items-center gap-gutter-sm p-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant w-fit">
+            <button role="tab" id="tab-all" aria-selected="true" aria-controls="panel-strength panel-cardio panel-functional" tabindex="0" data-tab-target="all" class="equipment-tab px-gutter-md py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="label-lg">All Zones</span>
+            </button>
+            <button role="tab" id="tab-strength" aria-selected="false" aria-controls="panel-strength" tabindex="-1" data-tab-target="panel-strength" class="equipment-tab px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Strength</span>
+            </button>
+            <button role="tab" id="tab-cardio" aria-selected="false" aria-controls="panel-cardio" tabindex="-1" data-tab-target="panel-cardio" class="equipment-tab px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Cardio</span>
+            </button>
+            <button role="tab" id="tab-functional" aria-selected="false" aria-controls="panel-functional" tabindex="-1" data-tab-target="panel-functional" class="equipment-tab px-gutter-md py-gutter-sm rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:text-dark-on-surface">
+              <span data-design-text-token="label-lg">Functional</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 1: Strength (4 columns on desktop) -->
+        <div role="tabpanel" id="panel-strength" aria-labelledby="tab-strength" tabindex="0" class="equipment-panel grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Olympic Racks</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums shrink-0">
+                <span data-design-text-token="mono-sm">6 UNITS</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Heavy-gauge steel racks with safety arms, 20 kg Olympic bars, and calibrated plates.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Plate-Loaded</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums shrink-0">
+                <span data-design-text-token="mono-sm">14 STATIONS</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Iso-lateral chest press, T-bar row, 45° leg press, hack squat, and cable crossovers.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Dumbbells</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums shrink-0">
+                <span data-design-text-token="mono-sm">2.5–60 KG</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Double sets of 10 kg–30 kg dumbbells and EZ-curl bars so nobody waits at peak hours.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Deadlift Bays</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums shrink-0">
+                <span data-design-text-token="mono-sm">4 BAYS</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Shock-absorbing oak platforms with chalk stands, deadlift jacks, and bumper plates.
+            </p>
+          </article>
+        </div>
+
+        <!-- Panel 2: Cardio -->
+        <div role="tabpanel" id="panel-cardio" aria-labelledby="tab-cardio" tabindex="0" class="equipment-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Commercial AC Treadmills</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums shrink-0">
+                <span data-design-text-token="mono-sm">10 UNITS</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              15% incline, 22 km/h top speed, and cushioned decks for steady-state or sprint intervals.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Air Rowers &amp; Assault Bikes</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums shrink-0">
+                <span data-design-text-token="mono-sm">6 UNITS</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Flywheel rowers and dual-action fan bikes for low-impact warmups and HIIT finishers.
+            </p>
+          </article>
+        </div>
+
+        <!-- Panel 3: Functional -->
+        <div role="tabpanel" id="panel-functional" aria-labelledby="tab-functional" tabindex="0" class="equipment-panel grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">25m Prowler Sled Turf</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums shrink-0">
+                <span data-design-text-token="mono-sm">2 LANES</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Indoor sprint turf with weighted prowler sleds, farmer&#39;s walk handles, and battle ropes.
+            </p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="flex flex-col gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container h-full">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Kettlebells &amp; Rig</h3>
+              <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-primary dark:text-dark-primary font-mono text-mono-sm tabular-nums shrink-0">
+                <span data-design-text-token="mono-sm">8–40 KG</span>
+              </span>
+            </header>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+              Multi-grip pull-up rig, gymnastic rings, plyo boxes, and cast-iron kettlebells.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nagpur Google Maps & Timings -->
+    <section id="locations" class="max-w-[1440px] mx-auto px-gutter-lg lg:px-section py-section flex flex-col gap-gutter-lg">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface uppercase" data-design-text-token="headline-lg">
+            NAGPUR LOCATIONS &amp; GYM TIMINGS
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Tap a pin on the Nagpur Google Map to switch locations and view daily timings.
+          </p>
+        </div>
+        <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary tabular-nums" data-design-text-token="mono-sm">OPEN 7 DAYS A WEEK</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+        <!-- Google Maps Nagpur Widget (7 cols) -->
+        <div class="lg:col-span-7 rounded-xl border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low overflow-hidden flex flex-col">
+          <div class="px-gutter-md py-gutter-sm bg-light-surface-container dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-title-lg" aria-hidden="true">map</span>
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Google Maps · Nagpur</span>
+            </div>
+            <span id="map-coords" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">21.1245° N, 79.0518° E</span>
+          </div>
+
+          <div class="relative flex-1 min-h-[320px] bg-dark-surface-container-lowest overflow-hidden p-gutter-md">
+            <svg viewBox="0 0 700 380" class="w-full h-full absolute inset-0 object-cover" aria-hidden="true">
+              <rect width="700" height="380" fill="#121317"></rect>
+              <path d="M20,40 Q90,20 130,90 T80,170 Q20,160 20,40 Z" fill="#1F1F24"></path>
+              <rect x="460" y="55" width="90" height="65" rx="8" fill="#1F1F24"></rect>
+              <path d="M0,140 L700,195" stroke="#292A2E" stroke-width="10" fill="none"></path>
+              <path d="M0,300 L700,250" stroke="#292A2E" stroke-width="12" fill="none"></path>
+              <path d="M210,0 L260,380" stroke="#292A2E" stroke-width="9" fill="none"></path>
+              <path d="M470,0 L430,380" stroke="#292A2E" stroke-width="8" fill="none"></path>
+              <path d="M120,0 L150,380" stroke="#1A1B20" stroke-width="4" fill="none"></path>
+              <path d="M0,220 L700,210" stroke="#1A1B20" stroke-width="4" fill="none"></path>
+              <text x="275" y="156" fill="#C7C6CB" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600">South Ambazari Rd</text>
+              <text x="450" y="264" fill="#C7C6CB" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="600">Ring Road · Khamla Sq</text>
+              <text x="480" y="92" fill="#C7C6CB" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600">Sitabuldi / Zero Mile</text>
+              <text x="40" y="105" fill="#C7C6CB" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="600">Ambazari Lake</text>
+            </svg>
+
+            <button type="button" data-branch-select="bajaj" aria-label="Select Location 1 in Bajaj Nagar" class="map-pin absolute top-28 left-36 md:left-48 flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary transition-transform duration-state-change ease-state-change hover:scale-105">
+              <span class="material-symbols-outlined text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Location 01 · Bajaj Nagar</span>
+            </button>
+
+            <button type="button" data-branch-select="pratap" aria-label="Select Location 2 in Pratap Nagar" class="map-pin absolute bottom-20 right-12 md:right-28 flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant transition-transform duration-state-change ease-state-change hover:scale-105">
+              <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">location_on</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">Location 02 · Pratap Nagar</span>
+            </button>
+          </div>
+
+          <div class="p-gutter-md bg-light-surface-container dark:bg-dark-surface-container border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="active-branch-name" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Location 01 — Bajaj Nagar, Nagpur</span>
+              <span id="active-branch-address" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">[Your Street Address], South Ambazari Rd, Nagpur 440010</span>
+            </div>
+            <a id="google-maps-link" href="https://maps.google.com/?q=Bajaj+Nagar+Nagpur+Maharashtra" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-105 shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions</span>
+              <span data-design-text-token="label-lg">Open Google Maps</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Branch Cards & Timings (5 cols) -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <div role="button" tabindex="0" data-branch-select="bajaj" class="branch-card flex flex-col gap-gutter-xs p-gutter-md rounded-lg border-2 border-light-primary dark:border-dark-primary bg-light-surface-container dark:bg-dark-surface-container cursor-pointer transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">01 · Bajaj Nagar</h3>
+                <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">ACTIVE</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                [Your Street Address], Nagpur
+              </p>
+            </div>
+
+            <div role="button" tabindex="0" data-branch-select="pratap" class="branch-card flex flex-col gap-gutter-xs p-gutter-md rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container cursor-pointer transition-colors duration-state-change ease-state-change hover:border-dark-primary">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">02 · Pratap Nagar</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">SELECT</span>
+              </div>
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">
+                [Your Street Address], Nagpur
+              </p>
+            </div>
+          </div>
+
+          <article class="flex-1 flex flex-col justify-between gap-gutter-md p-gutter-lg rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container dark:bg-dark-surface-container">
+            <div class="flex items-center justify-between gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-secondary dark:text-dark-secondary text-title-lg" aria-hidden="true">schedule</span>
+                <h3 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Gym Timings</h3>
+              </div>
+              <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary" data-design-text-token="mono-sm">MON – SUN</span>
+            </div>
+
+            <dl class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-surface-container-high dark:border-dark-surface-container-high">
+                <dt class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Morning Shift</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">05:00 AM – 11:30 AM</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-surface-container-high dark:border-dark-surface-container-high">
+                <dt class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Afternoon Open</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">11:30 AM – 04:00 PM</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs border-b border-light-surface-container-high dark:border-dark-surface-container-high">
+                <dt class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Evening Peak</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">04:00 PM – 11:00 PM</dd>
+              </div>
+              <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs">
+                <dt class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Sunday</dt>
+                <dd class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="mono-sm">06:00 AM – 02:00 PM</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- End-of-Page Price Reveal: ₹500 / month -->
+    <section id="membership" class="max-w-[1440px] mx-auto px-gutter-lg lg:px-section pb-section-lg pt-gutter-sm">
+      <div class="rounded-xl bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container p-gutter-xl lg:p-section flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md max-w-xl">
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-mono text-mono-sm w-fit" data-design-text-token="mono-sm">
+            THE DROP // NO HIDDEN FEES
+          </span>
+          <h2 class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-primary-container dark:text-dark-on-primary-container uppercase text-balance" data-design-text-token="display-lg">
+            ALL THIS IRON. ONE CRAZY PRICE.
+          </h2>
+          <p class="font-body text-body-md text-light-on-primary-container dark:text-dark-on-primary-container text-pretty" data-design-text-token="body-md">
+            Full access to every rack, dumbbell, cardio machine, and sled turf across our Nagpur locations. Zero annual lock-ins.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-auto flex flex-col items-start lg:items-end gap-gutter-md bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest text-light-on-surface dark:text-dark-on-surface p-gutter-xl rounded-xl border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-mono text-mono-sm text-light-secondary dark:text-dark-secondary uppercase" data-design-text-token="mono-sm">MONTHLY PASS</span>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-headline text-display-xl-mobile md:text-display-xl text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="display-xl">₹500</span>
+            <span class="font-mono text-mono-lg text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-lg">/ month</span>
+          </div>
+
+          <button type="button" id="claim-pass-btn" class="w-full lg:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg transition-transform duration-state-change ease-state-change hover:scale-105">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">bolt</span>
+            <span id="claim-pass-label" data-design-text-token="label-lg">Lock In ₹500/mo</span>
+          </button>
+
+          <p id="claim-pass-msg" class="font-body text-body-sm text-light-secondary dark:text-dark-secondary hidden" data-design-text-token="body-sm">
+            Locked! Walk into either Nagpur location today to start.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest">
+    <div class="max-w-[1440px] mx-auto px-gutter-lg lg:px-section py-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+      <div class="flex flex-col gap-gutter-xs">
+        <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">[YOUR GYM NAME] — NAGPUR</span>
+        <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Open Daily 05:00 AM – 11:00 PM · Walk-ins Welcome</span>
+      </div>
+      <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">₹500 / MONTH</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.equipment-tab');
+      const panels = document.querySelectorAll('.equipment-panel');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const targetId = tab.getAttribute('data-tab-target');
+          tabs.forEach((t) => {
+            const isSelected = t === tab;
+            t.setAttribute('aria-selected', String(isSelected));
+            t.setAttribute('tabindex', isSelected ? '0' : '-1');
+            if (isSelected) {
+              t.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+              t.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'hover:text-dark-on-surface');
+            } else {
+              t.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+              t.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant', 'hover:text-dark-on-surface');
+            }
+          });
+          panels.forEach((p) => {
+            if (targetId === 'all' || p.id === targetId) p.classList.remove('hidden');
+            else p.classList.add('hidden');
+          });
+        });
+      });
+
+      const branches = {
+        bajaj: {
+          name: 'Location 01 — Bajaj Nagar, Nagpur',
+          address: '[Your Street Address], South Ambazari Rd, Nagpur 440010',
+          coords: '21.1245° N, 79.0518° E',
+          mapsUrl: 'https://maps.google.com/?q=Bajaj+Nagar+Nagpur+Maharashtra'
+        },
+        pratap: {
+          name: 'Location 02 — Pratap Nagar, Nagpur',
+          address: '[Your Street Address], Ring Road, Nagpur 440022',
+          coords: '21.1142° N, 79.0486° E',
+          mapsUrl: 'https://maps.google.com/?q=Pratap+Nagar+Nagpur+Maharashtra'
+        }
+      };
+
+      const activeNameEl = document.getElementById('active-branch-name');
+      const activeAddrEl = document.getElementById('active-branch-address');
+      const coordsEl = document.getElementById('map-coords');
+      const mapsLinkEl = document.getElementById('google-maps-link');
+
+      function selectBranch(key) {
+        const b = branches[key];
+        if (!b) return;
+        if (activeNameEl) activeNameEl.textContent = b.name;
+        if (activeAddrEl) activeAddrEl.textContent = b.address;
+        if (coordsEl) coordsEl.textContent = b.coords;
+        if (mapsLinkEl) mapsLinkEl.setAttribute('href', b.mapsUrl);
+
+        document.querySelectorAll('.map-pin').forEach((pin) => {
+          const isMatch = pin.getAttribute('data-branch-select') === key;
+          const icon = pin.querySelector('.material-symbols-outlined');
+          if (isMatch) {
+            pin.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+            pin.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+            if (icon) icon.classList.remove('text-light-primary', 'dark:text-dark-primary');
+          } else {
+            pin.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+            pin.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+            if (icon) icon.classList.add('text-light-primary', 'dark:text-dark-primary');
+          }
+        });
+
+        document.querySelectorAll('.branch-card').forEach((card) => {
+          const isMatch = card.getAttribute('data-branch-select') === key;
+          const statusSpan = card.querySelector('.font-mono');
+          if (isMatch) {
+            card.classList.add('border-2', 'border-light-primary', 'dark:border-dark-primary');
+            card.classList.remove('border', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+            if (statusSpan) {
+              statusSpan.textContent = 'ACTIVE';
+              statusSpan.classList.add('text-light-primary', 'dark:text-dark-primary');
+              statusSpan.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            }
+          } else {
+            card.classList.remove('border-2', 'border-light-primary', 'dark:border-dark-primary');
+            card.classList.add('border', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+            if (statusSpan) {
+              statusSpan.textContent = 'SELECT';
+              statusSpan.classList.remove('text-light-primary', 'dark:text-dark-primary');
+              statusSpan.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+            }
+          }
+        });
+      }
+
+      document.querySelectorAll('[data-branch-select]').forEach((el) => {
+        el.addEventListener('click', () => selectBranch(el.getAttribute('data-branch-select')));
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectBranch(el.getAttribute('data-branch-select'));
+          }
+        });
+      });
+
+      const claimBtn = document.getElementById('claim-pass-btn');
+      const claimLabel = document.getElementById('claim-pass-label');
+      const claimMsg = document.getElementById('claim-pass-msg');
+      if (claimBtn) {
+        claimBtn.addEventListener('click', () => {
+          if (claimLabel) claimLabel.textContent = '₹500/mo Pass Locked';
+          if (claimMsg) claimMsg.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
