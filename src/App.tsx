@@ -1,12 +1,18 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
+import { AboutSplit } from './components/AboutSplit';
 import { EquipmentSection } from './components/EquipmentSection';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { LocationsSection } from './components/LocationsSection';
+import { MarqueeStrip } from './components/MarqueeStrip';
 import { MembershipReveal } from './components/MembershipReveal';
 import { PassModal } from './components/PassModal';
 import { PhotoGallery } from './components/PhotoGallery';
+import { ScrollProgressBar } from './components/ScrollPrimitives';
+import { StatsBand } from './components/StatsBand';
 import type { BranchId, SavedPass } from './data/gymData';
 
 const PASS_STORAGE_KEY = 'ironhouse_nagpur_pass_v1';
@@ -54,31 +60,38 @@ export default function App() {
   };
 
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-[#121317] text-[#E3E2E7]">
-      <Header />
-      <main className="flex-1">
-        <Hero />
-        <PhotoGallery />
-        <EquipmentSection />
-        <LocationsSection
-          selectedBranch={selectedBranch}
-          onSelectBranch={setSelectedBranch}
-        />
-        <MembershipReveal
-          savedPass={savedPass}
-          onOpenPassModal={() => setPassModalOpen(true)}
-        />
-      </main>
-      <Footer />
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen flex flex-col bg-[#0A0A0B] text-[#C7C7CF]">
+        <ScrollProgressBar />
+        <Header onOpenPassModal={() => setPassModalOpen(true)} />
+        <main className="flex-1">
+          <Hero onOpenPassModal={() => setPassModalOpen(true)} />
+          <MarqueeStrip />
+          <AboutSplit />
+          <StatsBand />
+          <EquipmentSection />
+          <LocationsSection
+            selectedBranch={selectedBranch}
+            onSelectBranch={setSelectedBranch}
+          />
+          <PhotoGallery />
+          <FaqSection />
+          <MembershipReveal
+            savedPass={savedPass}
+            onOpenPassModal={() => setPassModalOpen(true)}
+          />
+        </main>
+        <Footer />
 
-      <PassModal
-        open={passModalOpen}
-        defaultBranch={selectedBranch}
-        savedPass={savedPass}
-        onClose={() => setPassModalOpen(false)}
-        onSavePass={handleSavePass}
-        onResetPass={handleResetPass}
-      />
-    </div>
+        <PassModal
+          open={passModalOpen}
+          defaultBranch={selectedBranch}
+          savedPass={savedPass}
+          onClose={() => setPassModalOpen(false)}
+          onSavePass={handleSavePass}
+          onResetPass={handleResetPass}
+        />
+      </div>
+    </MotionConfig>
   );
 }

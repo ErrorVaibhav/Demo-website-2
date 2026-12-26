@@ -16,10 +16,10 @@ export function GymImage({ src, alt, className = '', fallbackLabel }: GymImagePr
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#1F1F24] via-[#1A1B20] to-[#0D0E12] text-[#C7C6CB] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-[#1D1D22] via-[#16161A] to-[#0A0A0B] text-[#C7C7CF] p-6 text-center ${className}`}
       >
-        <Dumbbell className="w-8 h-8 text-[#FF5A1F]" aria-hidden="true" />
-        <span className="font-mono text-xs uppercase tracking-wider text-[#C7C6CB]">
+        <Dumbbell className="w-8 h-8 text-[#EA1C26]" aria-hidden="true" />
+        <span className="font-cond text-sm uppercase tracking-widest text-[#C7C7CF]">
           {fallbackLabel || alt}
         </span>
       </div>

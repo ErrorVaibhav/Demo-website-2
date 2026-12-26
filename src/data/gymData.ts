@@ -1,7 +1,10 @@
 export type EquipmentZone = 'strength' | 'cardio' | 'functional';
 export type EquipmentFilter = 'all' | EquipmentZone;
 export type BranchId = 'bajaj' | 'pratap';
-export type ShiftOption = 'Morning (05:00 – 11:30 AM)' | 'Afternoon (11:30 AM – 04:00 PM)' | 'Evening (04:00 – 11:00 PM)';
+export type ShiftOption =
+  | 'Morning (05:00 – 11:30 AM)'
+  | 'Afternoon (11:30 AM – 04:00 PM)'
+  | 'Evening (04:00 – 11:00 PM)';
 
 export interface GalleryPhoto {
   id: string;
@@ -11,7 +14,20 @@ export interface GalleryPhoto {
   zoneLabel: string;
   src: string;
   alt: string;
+  objectPosition?: string;
   specs: string[];
+}
+
+export interface ProgramCard {
+  id: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+  alt: string;
+  filterTarget: EquipmentZone;
+  highlights: string[];
 }
 
 export interface EquipmentItem {
@@ -41,8 +57,17 @@ export interface GymBranch {
   mapsUrl: string;
   floorSize: string;
   parkingNote: string;
+  image: string;
+  imageAlt: string;
+  highlights: string[];
   pinPositionClass: string;
   timings: BranchTiming[];
+}
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface SavedPass {
@@ -62,26 +87,97 @@ export const HERO_IMAGE = {
   spec: '6,500 SQ FT · AC FLOOR',
 };
 
-export const KEY_STATS = [
-  { value: '40+', label: 'PRO STATIONS', accent: 'primary' as const },
-  { value: '18h', label: 'DAILY ACCESS', accent: 'secondary' as const },
-  { value: '60kg', label: 'TOP DUMBBELLS', accent: 'primary' as const },
-  { value: '0', label: 'LOCK-IN CONTRACTS', accent: 'secondary' as const },
+export const MARQUEE_WORDS = [
+  'Heavy Iron',
+  '6 Olympic Racks',
+  '60 kg Dumbbells',
+  '25m Sled Turf',
+  'Deadlift Platforms',
+  '₹500 / Month',
+  'Bajaj Nagar',
+  'Pratap Nagar',
+  'Zero Lock-In',
+  'Open 7 Days',
+];
+
+export const ANIMATED_STATS = [
+  { target: 40, suffix: '+', label: 'Pro Stations' },
+  { target: 18, suffix: 'h', label: 'Daily Access' },
+  { target: 60, suffix: ' kg', label: 'Top Dumbbells' },
+  { target: 500, prefix: '₹', suffix: '', label: 'Monthly Pass' },
+];
+
+export const ABOUT_PILLARS = [
+  {
+    index: '01',
+    title: 'Built Around Free Weights',
+    body: 'Six Olympic power racks, four oak-inlay deadlift bays, and double sets of 10–30 kg dumbbells so peak hours stay moving.',
+  },
+  {
+    index: '02',
+    title: 'Zero Pushy Sales',
+    body: 'One straightforward ₹500/month rate with no hidden joining charges, no pressure calls, and no forced annual lock-in.',
+  },
+  {
+    index: '03',
+    title: 'Two Full AC Nagpur Floors',
+    body: 'Train at Bajaj Nagar or Pratap Nagar on a single pass with commercial AC decks, indoor turf, and clean parking.',
+  },
+];
+
+export const PROGRAM_CARDS: ProgramCard[] = [
+  {
+    id: 'strength-training',
+    index: '01',
+    title: 'Olympic Strength',
+    subtitle: 'Racks, calibrated plates & hypertrophy machines',
+    description:
+      'Six 3×3 steel power racks paired with 14 converging plate-loaded stations built for serious progressive overload.',
+    image: '/src/assets/images/demo_barbell_grip.jpg',
+    alt: 'Lifter gripping a heavy loaded Olympic barbell on dark rubber flooring',
+    filterTarget: 'strength',
+    highlights: ['6 Power Racks', '14 Plate-Loaded', '2.5–60 kg Dumbbells'],
+  },
+  {
+    id: 'deadlift-power',
+    index: '02',
+    title: 'Deadlift & PR Zone',
+    subtitle: 'Oak-center platforms with chalk & stiff bars',
+    description:
+      'Four shock-absorbing competition platforms loaded with matte bumper plates, deadlift jacks, and fresh chalk daily.',
+    image: '/src/assets/images/demo_deadlift_chalk.jpg',
+    alt: 'Heavy deadlift setup with chalk footprints on black rubber gym flooring',
+    filterTarget: 'strength',
+    highlights: ['4 Deadlift Bays', '20 kg Power Bars', 'Chalk Included'],
+  },
+  {
+    id: 'conditioning-turf',
+    index: '03',
+    title: 'Conditioning & Turf',
+    subtitle: '25m sprint lane, prowler sleds & air bikes',
+    description:
+      'High-output finishers across dual sprint turf lanes, weighted sleds, battle ropes, air rowers, and 4.0 HP AC treadmills.',
+    image: '/src/assets/images/demo_cardio_airrunner.jpg',
+    alt: 'Athlete sprinting on an Assault AirRunner next to commercial treadmills',
+    filterTarget: 'functional',
+    highlights: ['25m Sled Turf', '10 AC Treadmills', '6 Rowers & Bikes'],
+  },
 ];
 
 export const GALLERY_PHOTOS: GalleryPhoto[] = [
   {
-    id: 'rack-floor',
+    id: 'strength-floor',
     index: '01',
-    title: 'Main Rack Floor',
-    subtitle: '6 Olympic power racks & benches',
+    title: 'Heavy Free Weights',
+    subtitle: 'Red & black strength floor built to lift',
     zoneLabel: 'Strength Zone',
-    src: '/src/assets/images/gallery_rack_floor_1798266379290.jpg',
-    alt: 'Row of matte black Olympic power racks and adjustable benches on rubber flooring',
+    src: '/src/assets/images/demo_strength_rdl.jpg',
+    alt: 'Athlete performing heavy dumbbell Romanian deadlifts in a dark red and black gym',
+    objectPosition: 'object-top',
     specs: [
-      '6 heavy-gauge 3x3 steel racks with safety spotter arms',
-      '20 kg stiff power bars & needle-bearing Olympic bars',
-      'Adjustable competition flat-to-incline benches',
+      'Full run of heavy urethane dumbbells for compound work',
+      '6 heavy-duty adjustable flat-to-incline benches',
+      'Open rubber flooring with generous rack spacing',
     ],
   },
   {
@@ -90,8 +186,8 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Deadlift & PR Zone',
     subtitle: '4 oak-center platforms with chalk',
     zoneLabel: 'Powerlifting Bay',
-    src: '/src/assets/images/gallery_deadlift_zone_1798266379450.jpg',
-    alt: 'Oak-center deadlift platform loaded with matte bumper plates and steel chalk stand',
+    src: '/src/assets/images/demo_barbell_floor.jpg',
+    alt: 'Athlete setting up for a heavy barbell deadlift on black rubber tiles',
     specs: [
       '4 shock-absorbing 30mm rubber + solid oak inlay platforms',
       'Freestanding chalk bowls & deadlift jacks included',
@@ -118,8 +214,8 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     title: 'Cardio & Sled Turf',
     subtitle: '25m sprint lane & AC treadmills',
     zoneLabel: 'Conditioning',
-    src: '/src/assets/images/gallery_cardio_turf_1798266382459.jpg',
-    alt: '25-meter charcoal indoor sprint sled turf beside commercial black treadmills and air rowers',
+    src: '/src/assets/images/demo_cardio_airrunner.jpg',
+    alt: 'Athlete sprinting on an Assault AirRunner next to commercial treadmills by large windows',
     specs: [
       '25-meter dual sprint turf lanes marked every 5 meters',
       'Weighted prowler sleds, battle ropes, & farmer handles',
@@ -218,12 +314,12 @@ export const EQUIPMENT_ITEMS: EquipmentItem[] = [
     zone: 'functional',
     name: '25m Prowler Sled Turf',
     countLabel: '2 LANES',
-    description: 'Indoor sprint turf with weighted prowler sleds, farmer\'s walk handles, and battle ropes.',
+    description: "Indoor sprint turf with weighted prowler sleds, farmer's walk handles, and battle ropes.",
     brandNote: 'High-density UV-stable turf strip',
     details: [
       'High/low push handle prowler sleds with Olympic sleeves',
       '15m braided poly-dac battle ropes anchored at baseline',
-      'Heavy-duty steel farmer\'s walk carry handles',
+      "Heavy-duty steel farmer's walk carry handles",
     ],
     peakTip: 'Lane 1 is reserved for sled pushes; Lane 2 is open for lunges & carries.',
   },
@@ -255,7 +351,10 @@ export const GYM_BRANCHES: Record<BranchId, GymBranch> = {
     mapsUrl: 'https://maps.google.com/?q=Bajaj+Nagar+Nagpur+Maharashtra',
     floorSize: '6,500 sq ft · AC Flagship',
     parkingNote: 'Dedicated basement two-wheeler & car parking',
-    pinPositionClass: 'top-[32%] left-[22%] sm:left-[28%]',
+    image: '/src/assets/images/gallery_rack_floor_1798266379290.jpg',
+    imageAlt: 'Ironhouse Bajaj Nagar flagship strength floor with Olympic power racks',
+    highlights: ['6 Olympic Racks', '4 Deadlift Bays', 'Basement Parking'],
+    pinPositionClass: 'top-[32%] left-[18%] sm:left-[26%]',
     timings: [
       { shift: 'Morning Shift', hours: '05:00 AM – 11:30 AM' },
       { shift: 'Afternoon Open', hours: '11:30 AM – 04:00 PM' },
@@ -274,7 +373,10 @@ export const GYM_BRANCHES: Record<BranchId, GymBranch> = {
     mapsUrl: 'https://maps.google.com/?q=Pratap+Nagar+Nagpur+Maharashtra',
     floorSize: '5,200 sq ft · Full Turf Floor',
     parkingNote: 'Open front parking along Ring Road service lane',
-    pinPositionClass: 'bottom-[20%] right-[12%] sm:right-[18%]',
+    image: '/src/assets/images/gallery_cardio_turf_1798266382459.jpg',
+    imageAlt: 'Ironhouse Pratap Nagar floor featuring 25-meter sled turf and cardio zone',
+    highlights: ['25m Sled Turf', '10 AC Treadmills', 'Ring Road Access'],
+    pinPositionClass: 'bottom-[20%] right-[10%] sm:right-[16%]',
     timings: [
       { shift: 'Morning Shift', hours: '05:00 AM – 11:30 AM' },
       { shift: 'Afternoon Open', hours: '11:30 AM – 04:00 PM' },
@@ -283,3 +385,36 @@ export const GYM_BRANCHES: Record<BranchId, GymBranch> = {
     ],
   },
 };
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'lock-in',
+    question: 'Is the ₹500/month pass really with zero annual lock-in?',
+    answer:
+      'Yes. You pay month-to-month at the front desk with no long-term contracts, cancellation fees, or surprise registration charges.',
+  },
+  {
+    id: 'both-branches',
+    question: 'Can I train at both Bajaj Nagar and Pratap Nagar?',
+    answer:
+      'Every active monthly pass grants full access to both Nagpur branches across all shifts—strength floor, deadlift bays, cardio deck, and 25m sled turf included.',
+  },
+  {
+    id: 'online-payment',
+    question: 'Do I need to pay anything online when reserving my pass?',
+    answer:
+      'Nothing online. Generating your walk-in pass code simply locks in the ₹500/month rate and saves your preferred shift so you can pay at the desk on your first visit.',
+  },
+  {
+    id: 'peak-hours',
+    question: 'When are the quietest hours to grab a power rack?',
+    answer:
+      'Evenings between 6:30 PM and 8:30 PM are the liveliest. Early mornings (5:00–6:30 AM) and afternoon open sessions (11:30 AM–4:00 PM) keep racks and platforms wide open.',
+  },
+  {
+    id: 'chalk-gear',
+    question: 'Is lifting chalk allowed on the deadlift platforms?',
+    answer:
+      'Yes—magnesium carbonate chalk bowls sit right beside all four oak-inlay deadlift bays and are refilled daily. We only ask members to brush down bars after heavy pulls.',
+  },
+];
