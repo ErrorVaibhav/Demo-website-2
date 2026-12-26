@@ -30,7 +30,7 @@ export function MembershipReveal({
 
               <p className="text-[15px] leading-relaxed text-white/90 text-pretty">
                 Full access to every rack, dumbbell, deadlift platform, cardio machine, and sled
-                turf across both Nagpur locations. Zero annual lock-in.
+                turf at our Nagpur training floor. Zero annual lock-in.
               </p>
             </div>
 
@@ -62,7 +62,7 @@ export function MembershipReveal({
 
               <p className="text-xs text-[#A2A2AD] lg:text-right">
                 {savedPass
-                  ? `Reserved for ${savedPass.branchName}. Show pass code at the desk.`
+                  ? 'Pass reserved. Show your pass code at the front desk.'
                   : 'Pay at the front desk on your first visit. No card required.'}
               </p>
             </div>

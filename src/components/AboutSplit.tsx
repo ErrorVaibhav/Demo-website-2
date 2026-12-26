@@ -75,8 +75,8 @@ export function AboutSplit() {
 
           <Reveal delay={0.14} y={20}>
             <p className="text-base leading-relaxed text-[#C7C7CF] max-w-[54ch]">
-              No mirrors-only lounge or locked annual memberships. We built two full AC training
-              floors around heavy racks, calibrated plates, and room to pull properly.
+              No mirrors-only lounge or locked annual memberships. We built a full AC training
+              floor around heavy racks, calibrated plates, and room to pull properly.
             </p>
           </Reveal>
 
@@ -98,10 +98,10 @@ export function AboutSplit() {
 
           <Reveal delay={0.28} y={16}>
             <a
-              href="#branches"
+              href="#location"
               className="group inline-flex items-center gap-2 font-cond text-sm uppercase tracking-[0.16em] text-white hover:text-[#EA1C26] transition-colors"
             >
-              <span>See Nagpur Branches</span>
+              <span>See Nagpur Location</span>
               <ArrowRight
                 className="w-4 h-4 text-[#EA1C26] transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"

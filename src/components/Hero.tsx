@@ -66,7 +66,7 @@ export function Hero({ onOpenPassModal }: HeroProps) {
           transition={{ duration: 0.7, delay: 0.08, ease: EASE_OUT_EXPO }}
           className="font-cond text-sm tracking-[0.22em] uppercase text-[#E9C46A]"
         >
-          Nagpur · Bajaj Nagar &amp; Pratap Nagar
+          Nagpur · Open 7 Days
         </motion.p>
 
         <motion.h1

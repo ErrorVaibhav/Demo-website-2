@@ -1,7 +1,6 @@
 import heroGymFloor from '../assets/images/hero_gym_floor_1798266379075.jpg';
 import rackFloorImg from '../assets/images/gallery_rack_floor_1798266379290.jpg';
 import dumbbellWallImg from '../assets/images/gallery_dumbbell_wall_1798266379794.jpg';
-import cardioTurfImg from '../assets/images/gallery_cardio_turf_1798266382459.jpg';
 import demoBarbellGrip from '../assets/images/demo_barbell_grip.jpg';
 import demoDeadliftChalk from '../assets/images/demo_deadlift_chalk.jpg';
 import demoCardioAirrunner from '../assets/images/demo_cardio_airrunner.jpg';
@@ -10,7 +9,6 @@ import demoBarbellFloor from '../assets/images/demo_barbell_floor.jpg';
 
 export type EquipmentZone = 'strength' | 'cardio' | 'functional';
 export type EquipmentFilter = 'all' | EquipmentZone;
-export type BranchId = 'bajaj' | 'pratap';
 export type ShiftOption =
   | 'Morning (05:00 – 11:30 AM)'
   | 'Afternoon (11:30 AM – 04:00 PM)'
@@ -56,11 +54,8 @@ export interface BranchTiming {
   hours: string;
 }
 
-export interface GymBranch {
-  id: BranchId;
-  code: string;
-  shortName: string;
-  fullName: string;
+export interface GymLocation {
+  name: string;
   streetAddress: string;
   landmark: string;
   coords: string;
@@ -70,7 +65,6 @@ export interface GymBranch {
   image: string;
   imageAlt: string;
   highlights: string[];
-  pinPositionClass: string;
   timings: BranchTiming[];
 }
 
@@ -84,8 +78,6 @@ export interface SavedPass {
   code: string;
   fullName: string;
   phone: string;
-  branchId: BranchId;
-  branchName: string;
   shift: ShiftOption;
   createdAt: string;
 }
@@ -104,8 +96,8 @@ export const MARQUEE_WORDS = [
   '25m Sled Turf',
   'Deadlift Platforms',
   '₹500 / Month',
-  'Bajaj Nagar',
-  'Pratap Nagar',
+  'Pro Strength Floor',
+  'AC Training Zone',
   'Zero Lock-In',
   'Open 7 Days',
 ];
@@ -130,8 +122,8 @@ export const ABOUT_PILLARS = [
   },
   {
     index: '03',
-    title: 'Two Full AC Nagpur Floors',
-    body: 'Train at Bajaj Nagar or Pratap Nagar on a single pass with commercial AC decks, indoor turf, and clean parking.',
+    title: 'Full AC Nagpur Floor',
+    body: 'Train with commercial AC decks, indoor sprint turf, clean lockers, and dedicated parking right in Nagpur.',
   },
 ];
 
@@ -349,51 +341,23 @@ export const EQUIPMENT_ITEMS: EquipmentItem[] = [
   },
 ];
 
-export const GYM_BRANCHES: Record<BranchId, GymBranch> = {
-  bajaj: {
-    id: 'bajaj',
-    code: '01',
-    shortName: 'Bajaj Nagar',
-    fullName: 'Location 01 — Bajaj Nagar, Nagpur',
-    streetAddress: 'Plot 14, South Ambazari Rd, Bajaj Nagar, Nagpur 440010',
-    landmark: 'Near VNIT Gate / Ambazari Lake stretch',
-    coords: '21.1245° N, 79.0518° E',
-    mapsUrl: 'https://maps.google.com/?q=Bajaj+Nagar+Nagpur+Maharashtra',
-    floorSize: '6,500 sq ft · AC Flagship',
-    parkingNote: 'Dedicated basement two-wheeler & car parking',
-    image: rackFloorImg,
-    imageAlt: 'Ironhouse Bajaj Nagar flagship strength floor with Olympic power racks',
-    highlights: ['6 Olympic Racks', '4 Deadlift Bays', 'Basement Parking'],
-    pinPositionClass: 'top-[32%] left-[18%] sm:left-[26%]',
-    timings: [
-      { shift: 'Morning Shift', hours: '05:00 AM – 11:30 AM' },
-      { shift: 'Afternoon Open', hours: '11:30 AM – 04:00 PM' },
-      { shift: 'Evening Peak', hours: '04:00 PM – 11:00 PM' },
-      { shift: 'Sunday', hours: '06:00 AM – 02:00 PM' },
-    ],
-  },
-  pratap: {
-    id: 'pratap',
-    code: '02',
-    shortName: 'Pratap Nagar',
-    fullName: 'Location 02 — Pratap Nagar, Nagpur',
-    streetAddress: '2nd Floor, Ring Road Plaza, Pratap Nagar, Nagpur 440022',
-    landmark: 'Opp. Khamla Square connecting Ring Road',
-    coords: '21.1142° N, 79.0486° E',
-    mapsUrl: 'https://maps.google.com/?q=Pratap+Nagar+Nagpur+Maharashtra',
-    floorSize: '5,200 sq ft · Full Turf Floor',
-    parkingNote: 'Open front parking along Ring Road service lane',
-    image: cardioTurfImg,
-    imageAlt: 'Ironhouse Pratap Nagar floor featuring 25-meter sled turf and cardio zone',
-    highlights: ['25m Sled Turf', '10 AC Treadmills', 'Ring Road Access'],
-    pinPositionClass: 'bottom-[20%] right-[10%] sm:right-[16%]',
-    timings: [
-      { shift: 'Morning Shift', hours: '05:00 AM – 11:30 AM' },
-      { shift: 'Afternoon Open', hours: '11:30 AM – 04:00 PM' },
-      { shift: 'Evening Peak', hours: '04:00 PM – 11:00 PM' },
-      { shift: 'Sunday', hours: '06:00 AM – 02:00 PM' },
-    ],
-  },
+export const GYM_LOCATION: GymLocation = {
+  name: 'Ironhouse Nagpur',
+  streetAddress: 'Your Street Address, Nagpur, Maharashtra 440001',
+  landmark: 'Central Nagpur · Easy Main Road Access',
+  coords: '21.1458° N, 79.0882° E',
+  mapsUrl: 'https://maps.google.com/?q=Nagpur+Maharashtra',
+  floorSize: '6,500 sq ft · AC Flagship',
+  parkingNote: 'Dedicated two-wheeler & car parking on site',
+  image: rackFloorImg,
+  imageAlt: 'Ironhouse Nagpur flagship strength floor with Olympic power racks',
+  highlights: ['6 Olympic Racks', '4 Deadlift Bays', '25m Sled Turf'],
+  timings: [
+    { shift: 'Morning Shift', hours: '05:00 AM – 11:30 AM' },
+    { shift: 'Afternoon Open', hours: '11:30 AM – 04:00 PM' },
+    { shift: 'Evening Peak', hours: '04:00 PM – 11:00 PM' },
+    { shift: 'Sunday', hours: '06:00 AM – 02:00 PM' },
+  ],
 };
 
 export const FAQ_ITEMS: FaqItem[] = [
@@ -404,10 +368,10 @@ export const FAQ_ITEMS: FaqItem[] = [
       'Yes. You pay month-to-month at the front desk with no long-term contracts, cancellation fees, or surprise registration charges.',
   },
   {
-    id: 'both-branches',
-    question: 'Can I train at both Bajaj Nagar and Pratap Nagar?',
+    id: 'included',
+    question: 'What is included in the ₹500/month membership?',
     answer:
-      'Every active monthly pass grants full access to both Nagpur branches across all shifts—strength floor, deadlift bays, cardio deck, and 25m sled turf included.',
+      'Every active monthly pass grants full access across all shifts—strength floor, Olympic racks, deadlift bays, cardio deck, and 25m sled turf included.',
   },
   {
     id: 'online-payment',

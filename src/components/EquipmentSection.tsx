@@ -1,5 +1,12 @@
-import { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import {
+  AnimatePresence,
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'framer-motion';
 import { ArrowRight, X } from 'lucide-react';
 import {
   EQUIPMENT_ITEMS,
@@ -9,6 +16,85 @@ import {
 } from '../data/gymData';
 import { GymImage } from './GymImage';
 import { EASE_OUT_EXPO, Reveal } from './ScrollPrimitives';
+
+interface ScrollEquipmentCardProps {
+  item: EquipmentItem;
+  index: number;
+  onSelect: (item: EquipmentItem) => void;
+}
+
+function ScrollEquipmentCard({ item, index, onSelect }: ScrollEquipmentCardProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
+  const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 99%', 'end 4%'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 190,
+    damping: 30,
+    mass: 0.35,
+  });
+
+  const colOffset = (index % 4) * 0.035;
+  const opacity = useTransform(
+    smoothProgress,
+    [0, 0.16 + colOffset, 0.86, 1],
+    [0, 1, 1, 0]
+  );
+  const y = useTransform(
+    smoothProgress,
+    [0, 0.22 + colOffset, 0.86, 1],
+    [36, 0, 0, -18]
+  );
+  const scale = useTransform(
+    smoothProgress,
+    [0, 0.22 + colOffset, 0.86, 1],
+    [0.94, 1, 1, 0.96]
+  );
+
+  return (
+    <motion.div
+      ref={ref}
+      layout
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.94, y: -12 }}
+      transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+      className="h-full"
+    >
+      <motion.button
+        type="button"
+        style={prefersReduced ? undefined : { opacity, y, scale }}
+        whileHover={prefersReduced ? undefined : { y: -5 }}
+        transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+        onClick={() => onSelect(item)}
+        className="group w-full text-left flex flex-col gap-3 p-6 rounded-xl border border-white/[0.09] bg-[#16161A] hover:border-[#EA1C26]/70 hover:bg-[#1D1D22] transition-colors duration-200 h-full cursor-pointer will-change-transform"
+      >
+        <div className="flex items-start justify-between gap-3 w-full">
+          <h4 className="text-base font-bold text-white group-hover:text-[#EA1C26] transition-colors duration-150">
+            {item.name}
+          </h4>
+          <span className="font-cond text-xs tracking-wider text-[#EA1C26] tabular-nums whitespace-nowrap shrink-0">
+            {item.countLabel}
+          </span>
+        </div>
+        <p className="text-[13px] leading-relaxed text-[#A2A2AD]">
+          {item.description}
+        </p>
+        <span className="mt-auto pt-2 inline-flex items-center gap-1 font-cond text-xs uppercase tracking-[0.14em] text-[#C7C7CF] group-hover:text-white transition-colors">
+          <span>Specs</span>
+          <ArrowRight
+            className="w-3.5 h-3.5 text-[#EA1C26] transition-transform duration-200 group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </span>
+      </motion.button>
+    </motion.div>
+  );
+}
 
 const TABS: { id: EquipmentFilter; label: string }[] = [
   { id: 'all', label: 'All Zones' },
@@ -181,37 +267,13 @@ export function EquipmentSection() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch"
           >
             <AnimatePresence mode="popLayout">
-              {filteredItems.map((item) => (
-                <motion.button
-                  layout
-                  key={item.id}
-                  type="button"
-                  initial={{ opacity: 0, scale: 0.96, y: 12 }}
-                  animate={{ opacity: 1, scale: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96, y: -8 }}
-                  transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-                  onClick={() => setSelectedItem(item)}
-                  className="group text-left flex flex-col gap-3 p-6 rounded-xl border border-white/[0.09] bg-[#16161A] hover:border-[#EA1C26]/70 hover:bg-[#1D1D22] transition-colors duration-200 h-full cursor-pointer"
-                >
-                  <div className="flex items-start justify-between gap-3 w-full">
-                    <h4 className="text-base font-bold text-white group-hover:text-[#EA1C26] transition-colors duration-150">
-                      {item.name}
-                    </h4>
-                    <span className="font-cond text-xs tracking-wider text-[#EA1C26] tabular-nums whitespace-nowrap shrink-0">
-                      {item.countLabel}
-                    </span>
-                  </div>
-                  <p className="text-[13px] leading-relaxed text-[#A2A2AD]">
-                    {item.description}
-                  </p>
-                  <span className="mt-auto pt-2 inline-flex items-center gap-1 font-cond text-xs uppercase tracking-[0.14em] text-[#C7C7CF] group-hover:text-white transition-colors">
-                    <span>Specs</span>
-                    <ArrowRight
-                      className="w-3.5 h-3.5 text-[#EA1C26] transition-transform duration-200 group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </span>
-                </motion.button>
+              {filteredItems.map((item, idx) => (
+                <ScrollEquipmentCard
+                  key={`${activeTab}-${item.id}`}
+                  item={item}
+                  index={idx}
+                  onSelect={setSelectedItem}
+                />
               ))}
             </AnimatePresence>
           </motion.div>

@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import {
+  AnimatePresence,
   motion,
   useInView,
   useScroll,
   useSpring,
+  useTransform,
   useReducedMotion,
 } from 'framer-motion';
+import { ArrowUp } from 'lucide-react';
 
 export const EASE_OUT_EXPO: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -26,6 +29,72 @@ export function ScrollProgressBar() {
   );
 }
 
+export function ScrollToTopButton() {
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 28,
+    restDelta: 0.001,
+  });
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 420);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const handleScrollUp = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          onClick={handleScrollUp}
+          aria-label="Scroll back to top"
+          initial={{ opacity: 0, y: 20, scale: 0.85 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 20, scale: 0.85 }}
+          transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
+          whileHover={{ scale: 1.08 }}
+          whileTap={{ scale: 0.94 }}
+          className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full bg-[#16161A]/92 backdrop-blur-md text-white shadow-2xl flex items-center justify-center cursor-pointer"
+        >
+          <svg
+            viewBox="0 0 48 48"
+            className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="24"
+              cy="24"
+              r="21"
+              fill="none"
+              stroke="rgba(255,255,255,0.12)"
+              strokeWidth="2.5"
+            />
+            <motion.circle
+              cx="24"
+              cy="24"
+              r="21"
+              fill="none"
+              stroke="#EA1C26"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              style={{ pathLength: smoothProgress }}
+            />
+          </svg>
+          <ArrowUp className="w-4 h-4 relative z-10 text-white" aria-hidden="true" />
+        </motion.button>
+      )}
+    </AnimatePresence>
+  );
+}
+
 interface RevealProps {
   children: React.ReactNode;
   className?: string;
@@ -38,10 +107,46 @@ export function Reveal({
   children,
   className = '',
   delay = 0,
-  y = 28,
+  y = 32,
   x = 0,
 }: RevealProps) {
+  const ref = useRef<HTMLDivElement | null>(null);
   const prefersReduced = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 98%', 'end 4%'],
+  });
+
+  // Subtle stagger offset shifts entry slightly later for sibling cards/lines
+  const stagger = Math.min(delay * 0.12, 0.08);
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 30,
+    mass: 0.35,
+  });
+
+  const opacity = useTransform(
+    smoothProgress,
+    [0, 0.16 + stagger, 0.86, 1],
+    [0, 1, 1, 0]
+  );
+  const translateY = useTransform(
+    smoothProgress,
+    [0, 0.2 + stagger, 0.86, 1],
+    [y, 0, 0, -Math.round(y * 0.5)]
+  );
+  const translateX = useTransform(
+    smoothProgress,
+    [0, 0.2 + stagger, 0.86, 1],
+    [x, 0, 0, 0]
+  );
+  const scale = useTransform(
+    smoothProgress,
+    [0, 0.2 + stagger, 0.86, 1],
+    [0.96, 1, 1, 0.97]
+  );
 
   if (prefersReduced) {
     return <div className={className}>{children}</div>;
@@ -49,11 +154,14 @@ export function Reveal({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y, x }}
-      whileInView={{ opacity: 1, y: 0, x: 0 }}
-      viewport={{ once: true, margin: '0px 0px -60px 0px' }}
-      transition={{ duration: 0.65, delay, ease: EASE_OUT_EXPO }}
-      className={className}
+      ref={ref}
+      style={{
+        opacity,
+        y: translateY,
+        x: translateX,
+        scale,
+      }}
+      className={`will-change-transform ${className}`}
     >
       {children}
     </motion.div>

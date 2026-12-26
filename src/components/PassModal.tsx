@@ -1,17 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Check, Copy, ExternalLink, X } from 'lucide-react';
-import {
-  GYM_BRANCHES,
-  type BranchId,
-  type SavedPass,
-  type ShiftOption,
-} from '../data/gymData';
+import { GYM_LOCATION, type SavedPass, type ShiftOption } from '../data/gymData';
 import { EASE_OUT_EXPO } from './ScrollPrimitives';
 
 interface PassModalProps {
   open: boolean;
-  defaultBranch: BranchId;
   savedPass: SavedPass | null;
   onClose: () => void;
   onSavePass: (pass: SavedPass) => void;
@@ -26,7 +20,6 @@ const SHIFTS: ShiftOption[] = [
 
 export function PassModal({
   open,
-  defaultBranch,
   savedPass,
   onClose,
   onSavePass,
@@ -34,14 +27,9 @@ export function PassModal({
 }: PassModalProps) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [branchId, setBranchId] = useState<BranchId>(defaultBranch);
   const [shift, setShift] = useState<ShiftOption>(SHIFTS[0]);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    setBranchId(defaultBranch);
-  }, [defaultBranch]);
 
   useEffect(() => {
     if (!open) return;
@@ -71,14 +59,11 @@ export function PassModal({
     }
 
     setError(null);
-    const branch = GYM_BRANCHES[branchId];
     const randomNum = Math.floor(1000 + Math.random() * 9000);
     onSavePass({
       code: `IH-${randomNum}`,
       fullName: trimmedName,
       phone: digitsOnly,
-      branchId,
-      branchName: branch.shortName,
       shift,
       createdAt: new Date().toLocaleDateString('en-IN', {
         day: 'numeric',
@@ -177,12 +162,6 @@ export function PassModal({
                       <dd className="text-white font-medium text-right">{savedPass.fullName}</dd>
                     </div>
                     <div className="flex justify-between gap-4">
-                      <dt className="text-[#A2A2AD]">Branch</dt>
-                      <dd className="text-white font-medium text-right">
-                        {GYM_BRANCHES[savedPass.branchId].shortName}, Nagpur
-                      </dd>
-                    </div>
-                    <div className="flex justify-between gap-4">
                       <dt className="text-[#A2A2AD]">Shift</dt>
                       <dd className="text-white text-xs text-right tabular-nums">{savedPass.shift}</dd>
                     </div>
@@ -199,7 +178,7 @@ export function PassModal({
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
-                    href={GYM_BRANCHES[savedPass.branchId].mapsUrl}
+                    href={GYM_LOCATION.mapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#EA1C26] text-white text-sm font-semibold hover:bg-[#ff3b3b] transition-colors duration-150"
@@ -219,7 +198,7 @@ export function PassModal({
             ) : (
               <form onSubmit={handleSubmit} className="p-6 flex flex-col gap-4" noValidate>
                 <p className="text-sm text-[#C7C7CF]">
-                  Lock in ₹500/month and get a walk-in pass code for Bajaj Nagar or Pratap Nagar.
+                  Lock in ₹500/month and generate your walk-in pass code for Nagpur.
                 </p>
 
                 <div className="flex flex-col gap-1.5">
@@ -250,29 +229,6 @@ export function PassModal({
                     placeholder="9823012345"
                     className="w-full rounded-lg border border-white/15 bg-[#0A0A0B] px-4 py-2.5 text-sm text-white placeholder:text-[#A2A2AD]/60 focus:border-[#EA1C26] focus:outline-none tabular-nums"
                   />
-                </div>
-
-                <div className="flex flex-col gap-1.5">
-                  <span className="text-xs font-semibold text-white">Preferred Branch</span>
-                  <div className="grid grid-cols-2 gap-3">
-                    {(['bajaj', 'pratap'] as BranchId[]).map((id) => {
-                      const isActive = branchId === id;
-                      return (
-                        <button
-                          key={id}
-                          type="button"
-                          onClick={() => setBranchId(id)}
-                          className={`px-3 py-2.5 rounded-lg text-xs font-semibold transition-colors duration-150 cursor-pointer ${
-                            isActive
-                              ? 'bg-[#EA1C26] text-white border border-[#EA1C26]'
-                              : 'bg-[#0A0A0B] text-[#C7C7CF] border border-white/15 hover:border-[#EA1C26]'
-                          }`}
-                        >
-                          {GYM_BRANCHES[id].shortName}
-                        </button>
-                      );
-                    })}
-                  </div>
                 </div>
 
                 <div className="flex flex-col gap-1.5">

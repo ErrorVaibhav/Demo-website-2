@@ -7,7 +7,7 @@ export function Footer() {
             IRON<span className="text-[#EA1C26]">HOUSE</span>
           </span>
           <span className="text-xs text-[#A2A2AD]">
-            Bajaj Nagar &amp; Pratap Nagar, Nagpur · Open 05:00 AM – 11:00 PM
+            Nagpur, Maharashtra · Open 05:00 AM – 11:00 PM
           </span>
         </div>
 
@@ -17,7 +17,7 @@ export function Footer() {
         >
           <a href="#about" className="hover:text-white transition-colors">About</a>
           <a href="#programs" className="hover:text-white transition-colors">Programs</a>
-          <a href="#branches" className="hover:text-white transition-colors">Branches</a>
+          <a href="#location" className="hover:text-white transition-colors">Location</a>
           <a href="#gallery" className="hover:text-white transition-colors">Gallery</a>
           <a href="#faq" className="hover:text-white transition-colors">FAQ</a>
         </nav>
